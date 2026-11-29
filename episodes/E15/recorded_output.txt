@@ -1,0 +1,31 @@
+$ python3 postfix.py
+ 5  stack [5]
+ 1  stack [5, 1]
+ 2  stack [5, 1, 2]
+ +  stack [5, 3]
+ 4  stack [5, 3, 4]
+ *  stack [5, 12]
+ +  stack [17]
+ 3  stack [17, 3]
+ -  stack [14]
+value 14 | max depth 3
+
+$ python3 complexity.py
+parcels n = 600
+Q1 pairs(5) = 10 | pairs(n) = 179700
+   pairs(2n) = 719400 | ratio 4.00
+Q2 halvings(n) = 9 | halvings(2n) = 10
+Q3 10 resizes, 1023 copies, capacity 1024
+   work 1623 <= 3n = 1800
+
+$ python3 linked_ops.py
+start       A B C D E    hops 0 notes 0
+push X      X A B C D E  hops 0 notes 2
+delete C    X A B D E    hops 2 notes 1
+append Y    X A B D E Y  hops 0 notes 2
+delete last X A B D E    hops 4 notes 2
+
+$ python3 stack_seq.py
+3 2 5 4 1 -> possible, max depth 3
+3 1 2 5 4 -> impossible: wants 1, top is 2
+
