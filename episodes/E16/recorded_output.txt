@@ -1,0 +1,43 @@
+$ python3 two_stack_queue.py
+enqueue P1   in ['P1'] out []
+enqueue P2   in ['P1', 'P2'] out []
+enqueue P3   in ['P1', 'P2', 'P3'] out []
+dequeue P1   in [] out ['P3', 'P2']
+enqueue P4   in ['P4'] out ['P3', 'P2']
+dequeue P2   in ['P4'] out ['P3']
+dequeue P3   in ['P4'] out []
+moves 3
+
+$ python3 queue_list.py
+front P1 | dequeue P1 | size 2
+drain 600 parcels: 179700 shifts
+
+$ python3 queue_cost.py
+n=600     list     0.022 ms  deque  0.012 ms  x2
+n=60,000  list   234.754 ms  deque  1.201 ms  x195
+n=300,000 list  6444.747 ms  deque  6.472 ms  x996
+
+$ python3 ring_queue.py
+enqueue A   [A . . .] front 0 size 1
+enqueue B   [A B . .] front 0 size 2
+enqueue C   [A B C .] front 0 size 3
+dequeue A   [. B C .] front 1 size 2
+dequeue B   [. . C .] front 2 size 1
+enqueue D   [. . C D] front 2 size 2
+enqueue E   [E . C D] front 2 size 3
+enqueue F   [E F C D] front 2 size 4
+enqueue G -> queue is full
+
+$ python3 deque_demo.py
+line    ['R9', 'P1', 'P2', 'P3', 'P4']
+popleft R9 | pop P4
+now     ['P1', 'P2', 'P3']
+rotate  ['P2', 'P3', 'P1']
+recent  ['S3', 'S4', 'S5']
+
+$ python3 dispatch.py
+waiting at hub: 47
+front DC83606849 | back DC97977346
+vans: 10 | last van: 2 parcels
+van 1: DC83606849 DC16412946 DC00147767 ...
+
