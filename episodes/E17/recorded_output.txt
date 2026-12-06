@@ -1,0 +1,54 @@
+$ python3 hot_potato_rounds.py
+round 1: out P4  left P5 P6 P7 P1 P2 P3
+round 2: out P1  left P2 P3 P5 P6 P7
+round 3: out P6  left P7 P2 P3 P5
+round 4: out P5  left P7 P2 P3
+round 5: out P7  left P2 P3
+round 6: out P3  left P2
+removed P4 P1 P6 P5 P7 P3 | last P2
+
+$ python3 hand_trace.py
+[47, 49, 58, 59, 64, 68, 69, 78, 89, 91, 95, 103, 107, 119, 172]
+linear 95 found looks 15
+linear 60 not found looks 15
+search 95
+  lo  0 hi 14 mid  7 a[mid] 78
+  lo  8 hi 14 mid 11 a[mid] 103
+  lo  8 hi 10 mid  9 a[mid] 91
+  lo 10 hi 10 mid 10 a[mid] 95
+  result 10 4
+search 60
+  lo  0 hi 14 mid  7 a[mid] 78
+  lo  0 hi  6 mid  3 a[mid] 59
+  lo  4 hi  6 mid  5 a[mid] 68
+  lo  4 hi  4 mid  4 a[mid] 64
+  stop lo  4 hi  3: lo passed hi
+  result -1 4
+
+$ python3 linear_search.py
+DC83606849  index  21  looks 22
+DC62087103  index   0  looks 1
+DC00000000  index  -1  looks 600
+
+$ python3 binary_search.py
+DC83606849  index 503  looks 9
+DC62087103  index 377  looks 9
+DC00000000  index  -1  looks 9
+
+$ python3 search_cost.py
+linear  avg 300.5  max 600
+binary  avg 8.3  max 10
+n=600     100 misses  in    0.207 ms  bisect 0.009 ms  x23
+n=60,000  100 misses  in   22.099 ms  bisect 0.016 ms  x1,388
+n=600,000 100 misses  in  222.841 ms  bisect 0.018 ms  x12,285
+
+$ python3 unsorted_trap.py
+in the list? True
+binary search, unsorted: (-1, 10)
+binary search, sorted:   (503, 9)
+
+$ python3 weight_range.py
+sorted weights: 600 | lightest 0.2 | heaviest 25.0
+10-12 kg: indexes 218 to 261 -> 44 parcels
+linear check: 44
+
