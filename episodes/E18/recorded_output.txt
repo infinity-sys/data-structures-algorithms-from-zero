@@ -1,0 +1,51 @@
+$ python3 binary_trace_answer.py
+99: mid 5 (68)  mid 8 (98)  mid 10 (109)  mid 9 (99)
+   found at index 9 after 4 looks
+100: mid 5 (68)  mid 8 (98)  mid 10 (109)  mid 9 (99)
+   lo 10 > hi 9: not found after 4 looks
+1,000 items: at most 10 looks
+
+$ python3 bubble_sort.py
+pass 1: [49, 58, 91, 103, 47, 119]
+pass 2: [49, 58, 91, 47, 103, 119]
+pass 3: [49, 58, 47, 91, 103, 119]
+pass 4: [49, 47, 58, 91, 103, 119]
+pass 5: [47, 49, 58, 91, 103, 119]
+comparisons 15 swaps 7
+pass 1: [47, 49, 58, 91, 103, 119]
+already sorted: comparisons 5 swaps 0
+
+$ python3 selection_sort.py
+pass 1: min  47  [47, 91, 58, 119, 103, 49]
+pass 2: min  49  [47, 49, 58, 119, 103, 91]
+pass 3: min  58  [47, 49, 58, 119, 103, 91]
+pass 4: min  91  [47, 49, 58, 91, 103, 119]
+pass 5: min 103  [47, 49, 58, 91, 103, 119]
+comparisons 15 swaps 3
+already sorted: comparisons 15 swaps 0
+
+$ python3 count_ops.py
+n = 600  n(n-1)/2 = 179,700
+file order  bubble    179,424 comp   87,285 swaps
+            selection 179,700 comp      590 swaps
+sorted      bubble        599 comp        0 swaps
+            selection 179,700 comp        0 swaps
+reversed    bubble    179,700 comp  178,177 swaps
+            selection 179,700 comp      428 swaps
+
+$ python3 sort_timing.py
+times in ms, best of 3
+n=500    bubble    7.8  selection    4.7  sorted 0.03
+n=1,000  bubble   32.5  selection   18.3  sorted 0.06  x4.1
+n=2,000  bubble  133.7  selection   74.5  sorted 0.15  x4.1
+n=4,000  bubble  554.0  selection  298.8  sorted 0.33  x4.1
+
+$ python3 heaviest_five.py
+pass 1: DC67013227  25.0 kg
+pass 2: DC26248726  24.9 kg
+pass 3: DC50428246  24.9 kg
+pass 4: DC22379767  24.8 kg
+pass 5: DC16845404  24.8 kg
+comparisons 2,985 (a full sort: 179,700)
+check with sorted(): [25.0, 24.9, 24.9, 24.8, 24.8]
+
