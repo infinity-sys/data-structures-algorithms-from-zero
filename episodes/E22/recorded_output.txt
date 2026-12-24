@@ -1,0 +1,57 @@
+$ python3 quick_answer.py
+pivot 78 [59, 95, 60, 98, 63, 109, 45, 78]
+j=2: swap [59, 60, 95, 98, 63, 109, 45, 78]
+j=4: swap [59, 60, 63, 98, 95, 109, 45, 78]
+j=6: swap [59, 60, 63, 45, 95, 109, 98, 78]
+pivot to index 4: [59, 60, 63, 45, 78, 109, 98, 95]
+comparisons 7  swaps 4
+already sorted, full quicksort: 28 comparisons
+
+$ python3 sorted_sort.py
+sorted(tags)  [47, 49, 58, 78, 91, 103, 119, 172]
+tags          [49, 91, 58, 119, 103, 47, 172, 78]
+tags.sort()   None
+tags          [47, 49, 58, 78, 91, 103, 119, 172]
+reverse=True  [172, 119, 103, 91, 78, 58, 49, 47]
+any iterable  ['a', 'd', 'e', 'l', 't']
+
+$ python3 keys.py
+by price     47 49 58 78 91 103 119 172
+by weight    3.5 5.7 8.1 14.2 16.4 17.8 23.7 24.3
+  prices     47 49 58 119 78 91 103 172
+key calls    8 for 8 parcels
+heaviest     24.3 23.7 17.8 16.4 14.2 8.1 5.7 3.5
+(rank, price) e119 e172 s47 s49 s58 s78 s91 s103
+
+$ python3 stability.py
+8 parcels    s49 s91 s58 e119 s103 s47 e172 s78
+by priority  e119 e172 s49 s91 s58 s103 s47 s78
+two passes   e119 e172 s47 s49 s58 s78 s91 s103
+600: two passes == key (rank, price): True
+standard parcels still in file order: True
+
+$ python3 count_timsort.py
+600 prices       sorted()  merge sort
+file order        4,774      4,793  ok True
+already sorted      599      2,660  ok True
+reversed          1,046      3,157  ok True
+10 swaps          1,586      3,414  ok True
+n log2 n = 5,537   n - 1 = 599
+
+$ python3 timing_sort.py
+ms, best of 5   sorted()   merge   quick
+n=1,000           0.06     1.0     0.7
+n=2,000           0.14     2.2     1.6
+n=4,000           0.32     4.7     3.6
+n=8,000           0.70    10.3     8.5
+at n=8,000 sorted() is about 15x faster than merge
+
+$ python3 depot_manifest.py
+urgent 35, express 140, standard 425
+  1 DC11847940 urgent    24.8 kg
+  2 DC91004054 urgent    24.5 kg
+ 35 DC00194712 urgent     0.7 kg
+ 36 DC16845404 express   24.8 kg
+check: groups in order, heaviest first: True
+same as two stable passes: True
+
