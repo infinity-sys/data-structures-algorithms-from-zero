@@ -1,0 +1,42 @@
+$ python3 merge_answer.py
+    merge [59] + [95]: 1
+    merge [60] + [98]: 1
+  merge [59, 95] + [60, 98]: 3
+    merge [63] + [109]: 1
+    merge [45] + [78]: 1
+  merge [63, 109] + [45, 78]: 3
+merge [59, 60, 95, 98] + [45, 63, 78, 109]: 7
+sorted [45, 59, 60, 63, 78, 95, 98, 109] comparisons 17
+
+$ python3 quicksort.py
+pivot 78: [49, 58, 47, 78, 103, 91, 172, 119] (7)
+  pivot 47: [47, 58, 49] (2)
+    pivot 49: [49, 58] (1)
+  pivot 119: [103, 91, 119, 172] (3)
+    pivot 91: [91, 103] (1)
+sorted [47, 49, 58, 78, 91, 103, 119, 172]
+comparisons 14  swaps 7
+
+$ python3 count_quick.py
+file order last   pivot   5,975  ok True
+file order random pivot   6,187  ok True
+sorted     last   pivot  56,750  ok True
+sorted     random pivot   5,943  ok True
+1..600     last   pivot 179,700  ok True
+1..600     random pivot   6,181  ok True
+n log2 n = 5,537   n(n-1)/2 = 179,700
+
+$ python3 timing_quick.py
+ms, best of 3   quicksort   merge sort
+n=1,000            1.1          1.0
+n=2,000            2.3          2.2
+n=4,000            5.5          4.9
+n=8,000           12.3         10.3
+sorted n=2,000    31.5          1.3
+
+$ python3 depot_split.py
+van 220 parcels <= 10 kg, truck 380 heavier
+one pass: 600 comparisons, 219 swaps
+check: True
+full quicksort instead: 5,467 comparisons
+
