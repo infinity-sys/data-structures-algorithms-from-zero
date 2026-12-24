@@ -1,0 +1,50 @@
+$ python3 sort_answer.py
+pass  bubble                 selection
+1     [89, 68, 69, 64, 107]  [64, 89, 68, 69, 107]
+2     [68, 69, 64, 89, 107]  [64, 68, 89, 69, 107]
+3     [68, 64, 69, 89, 107]  [64, 68, 69, 89, 107]
+4     [64, 68, 69, 89, 107]  [64, 68, 69, 89, 107]
+comparisons  10 vs 10
+swaps         9 vs 3
+
+$ python3 insertion_sort.py
+pass 1: key  91  [49, 91, 58, 119, 103, 47]
+pass 2: key  58  [49, 58, 91, 119, 103, 47]
+pass 3: key 119  [49, 58, 91, 119, 103, 47]
+pass 4: key 103  [49, 58, 91, 103, 119, 47]
+pass 5: key  47  [47, 49, 58, 91, 103, 119]
+comparisons 11 shifts 7
+already sorted: comparisons 5 shifts 0
+
+$ python3 count_all.py
+n = 600  pairs n(n-1)/2 = 179,700
+pairs out of order (inversions): 87,285
+bubble      179,424 comp   87,285 swaps
+selection   179,700 comp      590 swaps
+insertion    87,879 comp   87,285 shifts
+insertion, sorted        599 comp        0 shifts
+insertion, 600..1    179,700 comp  179,700 shifts
+
+$ python3 inversions_random.py
+n=100  average     2,424  n(n-1)/4 =     2,475
+n=200  average     9,946  n(n-1)/4 =     9,950
+n=400  average    40,047  n(n-1)/4 =    39,900
+n=800  average   158,980  n(n-1)/4 =   159,800
+
+$ python3 timing_all.py
+ms, best of 3   bubble  selection  insertion
+n=500             8.7        5.6        4.1
+n=1,000          38.9       23.6       17.4  x4.2
+n=2,000         163.4      107.8       69.9  x4.0
+n=4,000         672.7      435.9      305.6  x4.4
+4,000 nearly      0.4      400.0        0.3
+
+$ python3 late_parcels.py
+DC66208552 17.0 kg -> slot 383
+DC57815612  9.9 kg -> slot 212
+DC83330646  3.4 kg -> slot 77
+DC80391871 23.4 kg -> slot 544
+DC85451018  7.3 kg -> slot 155
+5 late: 1,619 comparisons, 1,614 shifts
+re-sort all 600: 88,842 comparisons, 88,249 shifts
+same order as sorted(): True
